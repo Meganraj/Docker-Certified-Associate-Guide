@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCA study guide</title>
+<meta name="claude:search" content="An interactive study guide for the Docker Certified Associate (DCA) exam, covering all six domains from beginner basics to advanced topics. Each domain has notes, real-world scenarios, hands-on labs, exam traps, practice questions with explanations and practical challenges, plus a timed 55-question mock exam with a DOMC simulation and a command cheat sheet. Deep green header with lime bars showing domain weights; progress is remembered in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1412);--ink:light-dark(#0f1a17,#e3ebe7);--mut:light-dark(#4b5b56,#9fb2ab);
+--line:light-dark(#dbe3df,#253330);--card:light-dark(#f3f7f1,#141e1b);--hero:light-dark(#00463c,#002f28);
+--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00463c,#86d9be);--bad:light-dark(#b8361f,#ff8a77);
+--okbg:light-dark(#e3f3e9,#123328);--badbg:light-dark(#fde9e5,#3a1b16);--code:#06231e;--codei:#e6f5c8;
+--hd:'Inter Tight','Inter',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;margin:56px 0 16px}
+h3{font-size:21px;font-weight:700;margin:32px 0 10px}
+h4{font-size:17px;font-weight:600;margin:20px 0 6px}
+p,li{max-width:72ch}
+code{font:0.92em ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);color:var(--codei);padding:14px 16px;border-radius:8px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;margin:6px 0 16px;max-width:100%}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* header + nav */
+header{background:var(--hero);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid rgba(230,245,200,.15)}
+@media(min-width:900px){header{position:sticky;top:0;z-index:5}}
+header .wrap{display:flex;gap:18px;align-items:center}
+.brand{font:700 18px var(--hd);color:#fff;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{flex:none;color:var(--lime);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap;opacity:.82}
+nav a:hover{opacity:1;background:rgba(230,245,200,.08)}
+nav a[aria-current=page]{opacity:1;background:var(--lime);color:#00463c;font-weight:600}
+@media(max-width:700px){header .wrap{flex-direction:column;align-items:stretch;gap:4px}.brand{padding-top:4px}}
+
+/* hero */
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:var(--lime);font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 8px;padding:14px 0;border-block:1px solid rgba(230,245,200,.25)}
+.facts div{font-size:14px;color:var(--lime)}
+.facts b{display:block;font:700 26px var(--hd);color:#fff}
+.small{font-size:13px;opacity:.8}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:2px solid var(--lime)}
+.btn.p{background:var(--lime);color:#00463c}.btn.s{color:var(--lime)}
+.bars{display:grid;gap:14px}
+.bar{display:block;color:#fff;text-decoration:none;padding:6px 8px;margin:-6px -8px;border-radius:10px}
+.bar:hover{background:rgba(230,245,200,.07)}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bar .nm{font:600 17px var(--hd)}
+.bar .wt{font:700 30px var(--hd);color:var(--lime)}
+.trk{height:16px;background:rgba(230,245,200,.13);border-radius:4px;margin:4px 0 5px;position:relative;overflow:hidden}
+.trk i{position:absolute;inset:0 auto 0 0;background:var(--lime);border-radius:4px}
+.bar .st{font-size:13px;color:var(--lime);opacity:.85}
+.legend{font-size:13px;color:var(--lime);margin-top:6px}
+
+/* domain head */
+.dh{background:var(--hero);color:#fff}
+.dh .eyebrow{color:var(--lime);font-weight:600;margin-bottom:8px}
+.dh p{color:var(--lime);font-size:18px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:18px}
+.kpis div{color:var(--lime);font-size:14px}
+.kpis b{display:block;font:700 34px var(--hd);color:#fff}
+.sub{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+.sub button{flex:none;background:transparent;color:var(--lime);border:1px solid rgba(230,245,200,.4);padding:0 14px}
+.sub button:hover{background:rgba(230,245,200,.1)}
+
+/* body content */
+.body .wrap>section{margin-bottom:8px}
+.obj{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px 20px}
+.obj li{max-width:none}
+.obj label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#00463c;margin:1px 0 0}
+.lvl{display:inline-block;font:600 13px 'Inter',sans-serif;padding:3px 10px;border-radius:99px;background:var(--lime);color:#00463c;vertical-align:middle;margin-right:8px}
+.lvl.Core{background:#bfe3d4}.lvl.Advanced{background:#00463c;color:var(--lime)}
+:root[data-theme=dark] .lvl.Advanced{background:#e6f5c8;color:#00463c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lvl.Advanced{background:#e6f5c8;color:#00463c}}
+.learn h3{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:18px 20px}
+.card h4{margin-top:0}
+.card .lbl{font-weight:600;color:var(--acc);font-size:14px;margin:10px 0 2px}
+.traps{background:var(--badbg);border-radius:12px;padding:18px 22px}
+.traps h2{margin-top:0;color:var(--bad)}
+.traps li{margin:6px 0}.traps li::marker{color:var(--bad)}
+.lab{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.lab.done{border-color:var(--acc)}
+.lab .lh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lab .lh h4{margin:0;font-size:19px}
+.lab .goal{color:var(--mut);margin:4px 0 10px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:var(--acc)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0;max-width:none}
+.copy{display:block;margin:6px 0 -2px auto;min-height:34px;padding:0 12px;font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+
+/* questions */
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--ink);padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:0 14px}
+.q{border-top:1px solid var(--line);padding:22px 0}
+.q .qt{font-weight:600;margin-bottom:12px;max-width:80ch}
+.q .qt .n{color:var(--acc);margin-right:6px}
+.q .hint{font-size:14px;color:var(--mut);margin:-6px 0 10px}
+.opts{display:grid;gap:8px;max-width:860px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 14px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .k{font-weight:700;color:var(--acc);flex:none;width:1.3em}
+.opt.sel{border:2px solid var(--acc);padding:9px 13px}
+.opt.c{background:var(--okbg);border-color:var(--acc)}
+.opt.w{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.res{margin-top:12px;padding:12px 16px;border-radius:8px;max-width:860px}
+.res.ok{background:var(--okbg)}.res.no{background:var(--badbg)}
+.res b{display:block;margin-bottom:2px}
+.res.ok b{color:var(--acc)}.res.no b{color:var(--bad)}
+.act{background:var(--acc);color:var(--bg);border:0;padding:0 18px;font-weight:600}
+.act:disabled{opacity:.45;cursor:default}
+details.ch{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:0 18px}
+details.ch summary{cursor:pointer;padding:14px 0;font-weight:600;list-style-position:outside;min-height:44px}
+details.ch .task{font-weight:400;color:var(--ink)}
+details.ch[open]{padding-bottom:12px}
+.empty{color:var(--mut);padding:18px 0}
+
+/* mock */
+.mock .panel{background:var(--card);border-radius:14px;padding:clamp(18px,3vw,30px);max-width:900px}
+.mock .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px;margin-bottom:10px}
+.timer{font:700 22px var(--hd);color:var(--acc)}
+.timer.low{color:var(--bad)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.domc{border:2px solid var(--acc);border-radius:10px;padding:16px;margin:12px 0;font-size:17px}
+.yn{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.yn button{min-width:110px;font-weight:600}
+.yes{background:var(--acc);color:var(--bg);border:0}.no{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.score{font:700 clamp(56px,9vw,96px) var(--hd);line-height:1;color:var(--acc)}
+.dbars{display:grid;gap:12px;margin:18px 0}
+.dbars .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+@media(max-width:560px){.dbars .r{grid-template-columns:minmax(0,1fr) 4em}.dbars .r .t{grid-column:1/-1;order:3}}
+.dbars .t{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.dbars .t i{display:block;height:100%;background:var(--acc)}
+.dbars .t i.lo{background:var(--bad)}
+.opts.m .opt{cursor:pointer}
+.navq{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.steprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+.steprow div{background:var(--card);border-radius:10px;padding:14px}
+.steprow b{display:block;font:700 18px var(--hd);color:var(--acc);margin-bottom:4px}
+.plan{display:grid;gap:8px;margin:12px 0}
+.plan .r{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan .r b{font:700 17px var(--hd);color:var(--acc)}
+.arch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.arch span{background:var(--hero);color:var(--lime);padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+.arch em{font-style:normal;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#start">DCA study guide</a>
+    <nav id="nav" aria-label="Sections">
+      <a href="#start">Start here</a>
+      <a href="#orchestration">1 · Orchestration</a>
+      <a href="#images">2 · Images &amp; registry</a>
+      <a href="#install">3 · Install &amp; config</a>
+      <a href="#networking">4 · Networking</a>
+      <a href="#security">5 · Security</a>
+      <a href="#storage">6 · Storage</a>
+      <a href="#mock">Mock exam</a>
+      <a href="#cheatsheet">Cheat sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="view"><div class="band"><div class="wrap"><h1>Docker Certified Associate study guide</h1><p>Loading the notes…</p></div></div></main>
+<footer class="band"><div class="wrap">Written as a study aid, not official Mirantis or Docker material. Exam format details come from third-party prep sites; confirm price, length and passing rules on the official certification page before you book. Your progress is saved in this browser only.</div></footer>
+<script src="start.js"></script>
+<script src="d1.js"></script>
+<script src="d2.js"></script>
+<script src="d3.js"></script>
+<script src="d4.js"></script>
+<script src="d5.js"></script>
+<script src="d6.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
